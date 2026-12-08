@@ -73,13 +73,40 @@ class Product {
   };
 }
 
-const List<String> categorias = ['Fútbol', 'Basquet', 'Running', 'Tenis'];
+const List<String> categorias = [
+  'Fútbol',
+  'Básquet',
+  'Running',
+  'Tenis',
+  'Natación',
+  'Voleibol',
+  'Ciclismo',
+  'Gimnasio',
+  'Boxeo',
+  'Yoga',
+  'Senderismo',
+  'Padel',
+  'Accesorios',
+  "Jersey's",
+  'Deporte Motor',
+];
 
 const Map<String, IconData> iconoCategoria = {
   'Fútbol': Icons.sports_soccer,
-  'Basquet': Icons.sports_basketball,
+  'Básquet': Icons.sports_basketball,
   'Running': Icons.directions_run,
   'Tenis': Icons.sports_tennis,
+  'Natación': Icons.pool,
+  'Voleibol': Icons.sports_volleyball,
+  'Ciclismo': Icons.directions_bike,
+  'Gimnasio': Icons.fitness_center,
+  'Boxeo': Icons.sports_mma,
+  'Yoga': Icons.self_improvement,
+  'Senderismo': Icons.hiking,
+  'Padel': Icons.sports_tennis,
+  'Accesorios': Icons.backpack,
+  "Jersey's": Icons.checkroom,
+  'Deporte Motor': Icons.sports_motorsports,
 };
 
 const List<Product> productos = [
@@ -105,7 +132,7 @@ const List<Product> productos = [
   Product(
     id: 'p3',
     nombre: 'Balón Street',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 449,
     icono: Icons.sports_basketball,
     descripcion:
@@ -167,7 +194,7 @@ const List<Product> productos = [
   Product(
     id: 'p10',
     nombre: 'Jersey de Basquetbol',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 799,
     icono: Icons.sports_basketball,
     tallas: ['S', 'M', 'L', 'XL'],
@@ -177,7 +204,7 @@ const List<Product> productos = [
   Product(
     id: 'p11',
     nombre: 'Tenis Court',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 1699,
     icono: Icons.sports_basketball,
     tallas: ['25', '26', '27', '28', '29'],
@@ -186,7 +213,7 @@ const List<Product> productos = [
   Product(
     id: 'p12',
     nombre: 'Balón de Basquetbol Pro',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 599,
     icono: Icons.sports_basketball,
     descripcion: 'Balón con superficie texturizada para un mejor control en canchas interiores y exteriores.',
@@ -269,7 +296,7 @@ const List<Product> productos = [
   Product(
     id: 'p22',
     nombre: 'Aro de Basquetbol',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 1199,
     icono: Icons.sports_basketball,
     descripcion: 'Aro resistente para practicar tiros y mejorar tu juego en casa o en la cancha.',
@@ -277,7 +304,7 @@ const List<Product> productos = [
   Product(
     id: 'p23',
     nombre: 'Muñequeras (Par)',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 179,
     icono: Icons.sports_basketball,
     descripcion: 'Muñequeras absorbentes y cómodas para mantener tus manos secas durante el partido.',
@@ -285,7 +312,7 @@ const List<Product> productos = [
   Product(
     id: 'p24',
     nombre: 'Balón Mini Basquetbol',
-    categoria: 'Basquet',
+    categoria: 'Básquet',
     precio: 329,
     icono: Icons.sports_basketball,
     descripcion: 'Balón ligero de tamaño compacto para practicar dribles y tiros en cualquier lugar.',

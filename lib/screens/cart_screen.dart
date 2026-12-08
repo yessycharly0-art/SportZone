@@ -52,7 +52,7 @@ class CartScreen extends StatelessWidget {
                             : formatearPrecio(carrito.envio),
                         colorValor: AppColors.naranja,
                       ),
-                      const Divider(height: 24, color: Colors.white12),
+                      const Divider(height: 24, color: Colors.black12),
                       _FilaResumen(
                         etiqueta: 'Total',
                         valor: formatearPrecio(carrito.total),
@@ -205,7 +205,7 @@ class _FilaResumen extends StatelessWidget {
           style: TextStyle(
             fontSize: tamano,
             fontWeight: grande ? FontWeight.bold : FontWeight.normal,
-            color: grande ? Colors.white : AppColors.textoSecundario,
+            color: grande ? AppColors.texto : AppColors.textoSecundario,
           ),
         ),
         Text(
@@ -213,7 +213,7 @@ class _FilaResumen extends StatelessWidget {
           style: TextStyle(
             fontSize: tamano,
             fontWeight: FontWeight.bold,
-            color: grande ? AppColors.naranja : (colorValor ?? Colors.white),
+            color: grande ? AppColors.naranja : (colorValor ?? AppColors.texto),
           ),
         ),
       ],

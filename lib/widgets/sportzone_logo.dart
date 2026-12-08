@@ -10,7 +10,7 @@ class SportZoneLogo extends StatelessWidget {
   const SportZoneLogo({
     super.key,
     this.pequeno = false,
-    this.colorTexto = Colors.white,
+    this.colorTexto = AppColors.texto,
   });
 
   @override

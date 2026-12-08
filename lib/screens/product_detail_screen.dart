@@ -39,7 +39,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           IconButton(
             icon: Icon(
               esFavorito ? Icons.favorite : Icons.favorite_border,
-              color: esFavorito ? Colors.redAccent : Colors.white,
+              color: esFavorito ? Colors.redAccent : AppColors.texto,
             ),
             onPressed: () =>
                 context.read<CartProvider>().alternarFavorito(p.id),
@@ -139,7 +139,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: _talla == t ? Colors.black : Colors.white,
+                              color: _talla == t
+                                  ? Colors.black
+                                  : AppColors.texto,
                             ),
                           ),
                         ),
@@ -170,7 +172,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         decoration: const BoxDecoration(
           color: AppColors.superficie,
-          border: Border(top: BorderSide(color: Colors.white10)),
+          border: Border(top: BorderSide(color: Colors.black12)),
         ),
         child: SafeArea(
           top: false,

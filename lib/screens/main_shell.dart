@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'categorias_screen.dart';
+import 'busqueda_screen.dart';
 import 'favoritos_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 
-/// Contenedor con la barra inferior: Inicio, Categorías, Favoritos, Perfil.
+/// Contenedor con la barra inferior: Inicio, Búsqueda, Favoritos, Perfil.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -18,7 +18,7 @@ class _MainShellState extends State<MainShell> {
 
   final List<Widget> _pantallas = const [
     HomeScreen(),
-    CategoriasScreen(),
+    BusquedaScreen(),
     FavoritosScreen(),
     ProfileScreen(),
   ];
@@ -31,10 +31,26 @@ class _MainShellState extends State<MainShell> {
         currentIndex: _indice,
         onTap: (i) => setState(() => _indice = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), activeIcon: Icon(Icons.home), label: 'Inicio'),
-          BottomNavigationBarItem(icon: Icon(Icons.grid_view_outlined), activeIcon: Icon(Icons.grid_view), label: 'Categorías'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite_border), activeIcon: Icon(Icons.favorite), label: 'Favoritos'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), activeIcon: Icon(Icons.person), label: 'Perfil'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Inicio',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search),
+            activeIcon: Icon(Icons.search),
+            label: 'Búsqueda',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite_border),
+            activeIcon: Icon(Icons.favorite),
+            label: 'Favoritos',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Perfil',
+          ),
         ],
       ),
     );

@@ -269,7 +269,7 @@ class _PagoScreenState extends State<PagoScreen> {
                         valor: formatearPrecio(item.total),
                       ),
                     ),
-                  const Divider(height: 20, color: Colors.white12),
+                  const Divider(height: 20, color: Colors.black12),
                   _FilaResumen(
                     etiqueta: 'Subtotal',
                     valor: formatearPrecio(carrito.subtotal),
@@ -282,7 +282,7 @@ class _PagoScreenState extends State<PagoScreen> {
                         : formatearPrecio(carrito.envio),
                     colorValor: AppColors.naranja,
                   ),
-                  const Divider(height: 20, color: Colors.white12),
+                  const Divider(height: 20, color: Colors.black12),
                   _FilaResumen(
                     etiqueta: 'Total',
                     valor: formatearPrecio(carrito.total),
@@ -387,7 +387,7 @@ class _OpcionMetodo extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: seleccionado ? AppColors.naranja : Colors.white10,
+            color: seleccionado ? AppColors.naranja : Colors.black12,
             width: 1.5,
           ),
         ),
@@ -463,7 +463,7 @@ class _FilaResumen extends StatelessWidget {
             style: TextStyle(
               fontSize: tamano,
               fontWeight: grande ? FontWeight.bold : FontWeight.normal,
-              color: grande ? Colors.white : AppColors.textoSecundario,
+              color: grande ? AppColors.texto : AppColors.textoSecundario,
             ),
           ),
         ),
@@ -473,7 +473,7 @@ class _FilaResumen extends StatelessWidget {
           style: TextStyle(
             fontSize: tamano,
             fontWeight: FontWeight.bold,
-            color: grande ? AppColors.naranja : (colorValor ?? Colors.white),
+            color: grande ? AppColors.naranja : (colorValor ?? AppColors.texto),
           ),
         ),
       ],

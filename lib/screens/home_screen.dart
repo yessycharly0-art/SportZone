@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
-import '../widgets/menu_lateral.dart';
 import '../widgets/product_grid.dart';
 import '../widgets/sportzone_logo.dart';
 import 'cart_screen.dart';
@@ -43,15 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }).toList();
 
     return Scaffold(
-      drawer: const MenuLateral(),
       appBar: AppBar(
-        leading: Builder(
-          builder: (ctx) => IconButton(
-            tooltip: 'Menú',
-            icon: const Icon(Icons.menu, color: AppColors.naranja),
-            onPressed: () => Scaffold.of(ctx).openDrawer(),
-          ),
-        ),
         title: const SportZoneLogo(pequeno: true),
         actions: [
           Consumer<CartProvider>(
@@ -124,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: _categoria == c ? Colors.black : Colors.white,
+                        color: _categoria == c ? Colors.black : AppColors.texto,
                       ),
                       onSelected: (_) => setState(() => _categoria = c),
                     ),

@@ -69,9 +69,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Widget build(BuildContext context) {
     final registro = widget.esRegistro;
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(),
-      ),
+      appBar: AppBar(leading: const BackButton()),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -89,7 +87,9 @@ class _AuthScreenState extends State<AuthScreen> {
               TextField(
                 controller: _correoCtrl,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(hintText: 'email@example.com'),
+                decoration: const InputDecoration(
+                  hintText: 'email@example.com',
+                ),
               ),
               const SizedBox(height: 20),
               const Text('Contraseña', style: _estiloEtiqueta),
@@ -103,7 +103,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     icon: Icon(
                       _ocultar ? Icons.visibility_off : Icons.visibility,
                       size: 20,
-                      color: Colors.white70,
+                      color: AppColors.textoSecundario,
                     ),
                     onPressed: () => setState(() => _ocultar = !_ocultar),
                   ),

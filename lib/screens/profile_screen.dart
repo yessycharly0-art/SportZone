@@ -188,7 +188,7 @@ class _OpcionPerfil extends StatelessWidget {
             },
           ),
         ),
-        if (!ultima) const Divider(height: 1, color: Colors.white10),
+        if (!ultima) const Divider(height: 1, color: Colors.black12),
       ],
     );
   }

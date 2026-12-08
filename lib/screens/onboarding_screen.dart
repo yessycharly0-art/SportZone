@@ -23,7 +23,7 @@ class OnboardingScreen extends StatelessWidget {
                     child: Icon(
                       Icons.sports_basketball,
                       size: 120,
-                      color: Colors.white24,
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 ),
@@ -34,7 +34,7 @@ class OnboardingScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: AppColors.texto,
                     ),
                   ),
                 ),
