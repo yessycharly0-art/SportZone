@@ -48,7 +48,7 @@ class MenuLateral extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: AppColors.fondo,
+      backgroundColor: Colors.white,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,20 +57,17 @@ class MenuLateral extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
               decoration: const BoxDecoration(
-                color: AppColors.superficie,
-                border: Border(bottom: BorderSide(color: Colors.white10)),
+                color: Colors.white,
+                border: Border(bottom: BorderSide(color: Colors.black12)),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SportZoneLogo(pequeno: true),
+                  SportZoneLogo(pequeno: true, colorTexto: Colors.black87),
                   SizedBox(height: 6),
                   Text(
                     'Tu tienda deportiva',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textoSecundario,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.black54),
                   ),
                 ],
               ),
@@ -101,7 +98,7 @@ class MenuLateral extends StatelessWidget {
               texto: 'Mi perfil',
               onTap: () => _ir(context, const ProfileScreen()),
             ),
-            const Divider(color: Colors.white10, height: 24),
+            const Divider(color: Colors.black12, height: 24),
             _Opcion(
               icono: Icons.info_outline,
               texto: 'Acerca de SportZone',
@@ -129,7 +126,10 @@ class _Opcion extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icono, color: AppColors.naranja),
-      title: Text(texto, style: const TextStyle(fontSize: 14)),
+      title: Text(
+        texto,
+        style: const TextStyle(fontSize: 14, color: Colors.black87),
+      ),
       onTap: onTap,
     );
   }

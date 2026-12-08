@@ -6,7 +6,12 @@ import '../core/app_theme.dart';
 /// Cuando tengas la imagen real: Image.asset('img/logo.png').
 class SportZoneLogo extends StatelessWidget {
   final bool pequeno;
-  const SportZoneLogo({super.key, this.pequeno = false});
+  final Color colorTexto;
+  const SportZoneLogo({
+    super.key,
+    this.pequeno = false,
+    this.colorTexto = Colors.white,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,11 +22,14 @@ class SportZoneLogo extends StatelessWidget {
           fontSize: tamanoTexto,
           fontWeight: FontWeight.w900,
           fontStyle: FontStyle.italic,
-          color: Colors.white,
+          color: colorTexto,
         ),
         children: const [
           TextSpan(text: 'Sport'),
-          TextSpan(text: 'Zone', style: TextStyle(color: AppColors.naranja)),
+          TextSpan(
+            text: 'Zone',
+            style: TextStyle(color: AppColors.naranja),
+          ),
         ],
       ),
     );
