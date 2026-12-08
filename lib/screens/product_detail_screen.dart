@@ -5,6 +5,7 @@ import '../core/app_theme.dart';
 import '../core/formato.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
+import '../widgets/product_image.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product producto;
@@ -50,33 +51,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: 240,
+            SizedBox(
+              height: 300,
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.superficieClara,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Center(
-                child: Container(
-                  width: 170,
-                  height: 170,
-                  decoration: const BoxDecoration(
-                    color: AppColors.marron,
-                    shape: BoxShape.circle,
-                  ),
-                  child: ClipOval(
-                    child: p.imagenUrl == null || p.imagenUrl!.isEmpty
-                        ? Icon(p.icono, size: 90, color: Colors.white)
-                        : Image.network(
-                            p.imagenUrl!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) =>
-                                Icon(p.icono, size: 90, color: Colors.white),
-                          ),
-                  ),
-                ),
-              ),
+              child: ProductImage(producto: p, iconSize: 96, radius: 20),
             ),
             const SizedBox(height: 16),
             Text(
