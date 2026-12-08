@@ -4,12 +4,15 @@ import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
 import '../core/formato.dart';
+import '../models/sesion.dart';
 import '../providers/cart_provider.dart';
+import '../services/pedidos_service.dart';
 
 enum MetodoPago { tarjeta, efectivo, transferencia }
 
 /// Pantalla de pago: dirección de envío, método de pago y resumen.
-/// El pago es simulado: no se guarda ni se envía ningún dato de la tarjeta.
+/// El pedido se guarda en Firestore (colección "pedidos"). El pago es
+/// simulado: no se guarda ningún dato de la tarjeta.
 class PagoScreen extends StatefulWidget {
   const PagoScreen({super.key});
 
@@ -29,6 +32,12 @@ class _PagoScreenState extends State<PagoScreen> {
   final _cvv = TextEditingController();
 
   MetodoPago _metodo = MetodoPago.tarjeta;
+  bool _guardando = false;
+
+  // Se genera una sola vez: si el usuario reintenta, se sobrescribe el mismo
+  // documento y no se duplica el pedido.
+  final String _folio =
+      'SZ-${(DateTime.now().millisecondsSinceEpoch % 1000000).toString().padLeft(6, '0')}';
 
   @override
   void dispose() {
@@ -73,7 +82,7 @@ class _PagoScreenState extends State<PagoScreen> {
     return null;
   }
 
-  void _confirmar() {
+  Future<void> _confirmar() async {
     if (!_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Revisa los campos marcados en rojo')),
@@ -82,12 +91,48 @@ class _PagoScreenState extends State<PagoScreen> {
     }
 
     final nav = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final carrito = context.read<CartProvider>();
+    final items = carrito.items;
+    final subtotal = carrito.subtotal;
+    final envio = carrito.envio;
     final total = carrito.total;
     final metodo = _nombreMetodo;
     final direccion = '${_direccion.text.trim()}, ${_ciudad.text.trim()}';
-    final folio =
-        'SZ-${(DateTime.now().millisecondsSinceEpoch % 1000000).toString().padLeft(6, '0')}';
+
+    setState(() => _guardando = true);
+    try {
+      await PedidosService.guardar(
+        folio: _folio,
+        correo: Sesion.correo,
+        nombre: _nombre.text.trim(),
+        direccion: _direccion.text.trim(),
+        ciudad: _ciudad.text.trim(),
+        codigoPostal: _cp.text.trim(),
+        telefono: _telefono.text.trim(),
+        metodoPago: _metodo.name,
+        items: items,
+        subtotal: subtotal,
+        envio: envio,
+        total: total,
+      );
+    } catch (e) {
+      debugPrint('Error guardando el pedido: $e');
+      if (!mounted) return;
+      setState(() => _guardando = false);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'No se pudo guardar el pedido. Revisa tu conexión e inténtalo '
+            'de nuevo.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (!mounted) return;
+    setState(() => _guardando = false);
 
     showDialog(
       context: context,
@@ -99,7 +144,7 @@ class _PagoScreenState extends State<PagoScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Folio: $folio'),
+            Text('Folio: $_folio'),
             const SizedBox(height: 8),
             Text('Total: ${formatearPrecio(total)}'),
             const SizedBox(height: 8),
@@ -269,7 +314,7 @@ class _PagoScreenState extends State<PagoScreen> {
                         valor: formatearPrecio(item.total),
                       ),
                     ),
-                  const Divider(height: 20, color: Colors.black12),
+                  const Divider(height: 20, color: Colors.white12),
                   _FilaResumen(
                     etiqueta: 'Subtotal',
                     valor: formatearPrecio(carrito.subtotal),
@@ -282,7 +327,7 @@ class _PagoScreenState extends State<PagoScreen> {
                         : formatearPrecio(carrito.envio),
                     colorValor: AppColors.naranja,
                   ),
-                  const Divider(height: 20, color: Colors.black12),
+                  const Divider(height: 20, color: Colors.white12),
                   _FilaResumen(
                     etiqueta: 'Total',
                     valor: formatearPrecio(carrito.total),
@@ -300,8 +345,16 @@ class _PagoScreenState extends State<PagoScreen> {
         child: SafeArea(
           top: false,
           child: ElevatedButton(
-            onPressed: carrito.items.isEmpty ? null : _confirmar,
-            child: Text('Confirmar pedido · ${formatearPrecio(carrito.total)}'),
+            onPressed: (carrito.items.isEmpty || _guardando)
+                ? null
+                : _confirmar,
+            child: _guardando
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text('Confirmar pedido · ${formatearPrecio(carrito.total)}'),
           ),
         ),
       ),
@@ -387,7 +440,7 @@ class _OpcionMetodo extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: seleccionado ? AppColors.naranja : Colors.black12,
+            color: seleccionado ? AppColors.naranja : Colors.white10,
             width: 1.5,
           ),
         ),
@@ -463,7 +516,7 @@ class _FilaResumen extends StatelessWidget {
             style: TextStyle(
               fontSize: tamano,
               fontWeight: grande ? FontWeight.bold : FontWeight.normal,
-              color: grande ? AppColors.texto : AppColors.textoSecundario,
+              color: grande ? Colors.white : AppColors.textoSecundario,
             ),
           ),
         ),
@@ -473,7 +526,7 @@ class _FilaResumen extends StatelessWidget {
           style: TextStyle(
             fontSize: tamano,
             fontWeight: FontWeight.bold,
-            color: grande ? AppColors.naranja : (colorValor ?? AppColors.texto),
+            color: grande ? AppColors.naranja : (colorValor ?? Colors.white),
           ),
         ),
       ],

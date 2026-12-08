@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
-import '../models/sesion.dart';
+import '../services/auth_service.dart';
 import 'main_shell.dart';
 
 /// Sirve para "Iniciar sesión" y "Registro" (parámetro esRegistro).
@@ -17,6 +17,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final TextEditingController _correoCtrl = TextEditingController();
   final TextEditingController _passCtrl = TextEditingController();
   bool _ocultar = true;
+  bool _cargando = false;
   String? _error;
 
   @override
@@ -26,7 +27,7 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  void _enviar() {
+  Future<void> _enviar() async {
     final correo = _correoCtrl.text.trim();
     final pass = _passCtrl.text;
     if (correo.isEmpty || pass.isEmpty) {
@@ -41,13 +42,59 @@ class _AuthScreenState extends State<AuthScreen> {
       setState(() => _error = 'La contraseña debe tener mínimo 6 caracteres');
       return;
     }
-    // TODO: aquí se conecta Firebase Auth (registrar / iniciarSesion).
-    Sesion.correo = correo;
+
+    setState(() {
+      _error = null;
+      _cargando = true;
+    });
+
+    try {
+      if (widget.esRegistro) {
+        await AuthService.registrar(correo, pass);
+      } else {
+        await AuthService.iniciarSesion(correo, pass);
+      }
+    } on AuthError catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.mensaje;
+        _cargando = false;
+      });
+      return;
+    }
+
+    if (!mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const MainShell()),
       (route) => false,
     );
+  }
+
+  Future<void> _recuperar() async {
+    final correo = _correoCtrl.text.trim();
+    if (correo.isEmpty || !correo.contains('@')) {
+      setState(
+        () => _error = 'Escribe tu correo arriba para enviarte el enlace',
+      );
+      return;
+    }
+    try {
+      await AuthService.recuperarContrasena(correo);
+      if (!mounted) return;
+      setState(() => _error = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Si el correo existe, te enviamos un enlace para '
+            'restablecer tu contraseña',
+          ),
+        ),
+      );
+    } on AuthError catch (e) {
+      if (!mounted) return;
+      setState(() => _error = e.mensaje);
+    }
   }
 
   void _cambiarModo() {
@@ -112,9 +159,7 @@ class _AuthScreenState extends State<AuthScreen> {
               const SizedBox(height: 6),
               if (!registro)
                 GestureDetector(
-                  onTap: () {
-                    // TODO: recuperar contraseña (sendPasswordResetEmail)
-                  },
+                  onTap: _recuperar,
                   child: const Text(
                     'Olvidé contraseña',
                     style: TextStyle(fontSize: 11, color: AppColors.naranja),
@@ -126,8 +171,14 @@ class _AuthScreenState extends State<AuthScreen> {
               ],
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: _enviar,
-                child: Text(registro ? 'Crear cuenta' : 'Iniciar Sesión'),
+                onPressed: _cargando ? null : _enviar,
+                child: _cargando
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(registro ? 'Crear cuenta' : 'Iniciar Sesión'),
               ),
               const SizedBox(height: 16),
               Center(

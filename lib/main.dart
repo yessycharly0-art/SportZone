@@ -11,7 +11,12 @@ import 'providers/catalog_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await CatalogProvider().subirCatalogoInicial();
+
+  // El catálogo ya está en Firestore, así que esta línea ya no se ejecuta.
+  // Si algún día necesitas volver a subir la lista local, quita las // y
+  // ejecuta la app UNA sola vez; luego vuelve a comentarla.
+  // await CatalogProvider().subirCatalogoInicial();
+
   runApp(
     MultiProvider(
       providers: [

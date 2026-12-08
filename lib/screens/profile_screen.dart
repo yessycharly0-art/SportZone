@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../models/sesion.dart';
 import '../providers/cart_provider.dart';
+import '../services/auth_service.dart';
 import 'onboarding_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -105,7 +106,8 @@ class ProfileScreen extends StatelessWidget {
               );
               if (cerrarSesion != true || !context.mounted) return;
               context.read<CartProvider>().limpiarSesion();
-              Sesion.cerrar();
+              await AuthService.cerrarSesion();
+              if (!context.mounted) return;
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => const OnboardingScreen()),
