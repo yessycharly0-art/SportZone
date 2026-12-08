@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
 import '../models/product.dart';
 import '../widgets/product_grid.dart';
+import '../providers/catalog_provider.dart';
 
 class CategoriasScreen extends StatelessWidget {
   const CategoriasScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final productos = context.watch<CatalogProvider>().productos;
     return Scaffold(
       appBar: AppBar(title: const Text('Categorías')),
       body: CustomScrollView(
@@ -90,6 +93,7 @@ class _CategoriaProductos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final productos = context.watch<CatalogProvider>().productos;
     final lista = productos.where((p) => p.categoria == categoria).toList();
     return Scaffold(
       appBar: AppBar(title: Text('$categoria (${lista.length})')),

@@ -7,6 +7,7 @@ import '../providers/cart_provider.dart';
 import '../widgets/product_grid.dart';
 import '../widgets/sportzone_logo.dart';
 import 'cart_screen.dart';
+import '../providers/catalog_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final productos = context.watch<CatalogProvider>().productos;
     final lista = productos.where((p) {
       final okCategoria = _categoria == 'Todos' || p.categoria == _categoria;
       final consulta = _busqueda.trim().toLowerCase();

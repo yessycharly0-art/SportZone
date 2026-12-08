@@ -6,13 +6,18 @@ import 'package:sportzone_lib/firebase_options.dart';
 import 'core/app_theme.dart';
 import 'providers/cart_provider.dart';
 import 'screens/splash_screen.dart';
+import 'providers/catalog_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await CatalogProvider().subirCatalogoInicial();
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => CartProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => CatalogProvider()..escuchar()),
+      ],
       child: const SportZoneApp(),
     ),
   );
