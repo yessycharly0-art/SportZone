@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../core/formato.dart';
 import '../providers/cart_provider.dart';
+import '../widgets/product_image.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -114,23 +115,10 @@ class _ItemCarrito extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
+          SizedBox(
             width: 56,
             height: 56,
-            decoration: BoxDecoration(
-              color: AppColors.superficieClara,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child:
-                item.producto.imagenUrl == null ||
-                    item.producto.imagenUrl!.isEmpty
-                ? Icon(item.producto.icono, color: Colors.white)
-                : Image.network(
-                    item.producto.imagenUrl!,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) =>
-                        Icon(item.producto.icono, color: Colors.white),
-                  ),
+            child: ProductImage(producto: item.producto, iconSize: 24),
           ),
           const SizedBox(width: 12),
           Expanded(
