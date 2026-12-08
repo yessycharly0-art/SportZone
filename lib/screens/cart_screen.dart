@@ -5,6 +5,7 @@ import '../core/app_theme.dart';
 import '../core/formato.dart';
 import '../providers/cart_provider.dart';
 import '../widgets/product_image.dart';
+import 'pago_screen.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -70,7 +71,7 @@ class CartScreen extends StatelessWidget {
                 top: false,
                 child: ElevatedButton(
                   onPressed: () => _finalizarCompra(context),
-                  child: const Text('Finalizar compra'),
+                  child: const Text('Continuar al pago'),
                 ),
               ),
             ),
@@ -78,23 +79,9 @@ class CartScreen extends StatelessWidget {
   }
 
   void _finalizarCompra(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.superficie,
-        title: const Text('¡Compra realizada!'),
-        content: const Text('Gracias por tu compra en SportZone.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              context.read<CartProvider>().vaciar();
-              Navigator.pop(dialogContext);
-              Navigator.pop(context);
-            },
-            child: const Text('Aceptar'),
-          ),
-        ],
-      ),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const PagoScreen()),
     );
   }
 }
