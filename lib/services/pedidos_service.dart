@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../providers/cart_provider.dart';
 
-/// Guarda los pedidos en la colección "pedidos" de Firestore.
+/// Guarda y lee los pedidos de la colección "pedidos" de Firestore.
 ///
 /// IMPORTANTE: nunca se guardan datos de la tarjeta (número, vencimiento
 /// ni CVV). Solo se guarda qué método de pago eligió el cliente.
@@ -58,6 +58,34 @@ class PedidosService {
           'envio': envio,
           'total': total,
         })
+        .timeout(const Duration(seconds: 10));
+  }
+
+  /// Pedidos del usuario con sesión iniciada (sin ordenar: se ordenan en
+  /// la app para no necesitar un índice compuesto en Firestore).
+  static Stream<QuerySnapshot<Map<String, dynamic>>> misPedidos() {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return Stream.empty();
+    return FirebaseFirestore.instance
+        .collection(_coleccion)
+        .where('uid', isEqualTo: uid)
+        .snapshots();
+  }
+
+  /// Todos los pedidos, del más nuevo al más viejo (solo para administradores).
+  static Stream<QuerySnapshot<Map<String, dynamic>>> todos() {
+    return FirebaseFirestore.instance
+        .collection(_coleccion)
+        .orderBy('fecha', descending: true)
+        .snapshots();
+  }
+
+  /// Cambia el estado de un pedido (solo para administradores).
+  static Future<void> cambiarEstado(String folio, String estado) {
+    return FirebaseFirestore.instance
+        .collection(_coleccion)
+        .doc(folio)
+        .update({'estado': estado})
         .timeout(const Duration(seconds: 10));
   }
 }

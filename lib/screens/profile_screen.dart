@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,10 +6,28 @@ import '../core/app_theme.dart';
 import '../models/sesion.dart';
 import '../providers/cart_provider.dart';
 import '../services/auth_service.dart';
+import '../services/pedidos_service.dart';
+import 'ayuda_screen.dart';
+import 'direcciones_screen.dart';
+import 'metodos_pago_screen.dart';
+import 'mis_pedidos_screen.dart';
 import 'onboarding_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  // Se crea una sola vez para no volver a suscribirse en cada rebuild.
+  late final Stream<QuerySnapshot<Map<String, dynamic>>> _pedidos =
+      PedidosService.misPedidos();
+
+  void _abrir(Widget pantalla) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => pantalla));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +47,6 @@ class ProfileScreen extends StatelessWidget {
                 color: AppColors.superficie,
                 border: Border.all(color: AppColors.naranja, width: 2),
               ),
-              // TODO: foto de perfil con Image.asset / NetworkImage
               child: const Icon(
                 Icons.person_outline,
                 size: 44,
@@ -53,20 +71,38 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          Row(
-            children: [
-              const Expanded(
-                child: _Estadistica(valor: '12', etiqueta: 'Pedidos'),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _Estadistica(valor: '$favoritos', etiqueta: 'Favoritos'),
-              ),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: _Estadistica(valor: '340', etiqueta: 'Puntos'),
-              ),
-            ],
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: _pedidos,
+            builder: (context, snap) {
+              final docs = snap.data?.docs ?? [];
+              // 1 punto por cada $10 de compra.
+              var puntos = 0;
+              for (final d in docs) {
+                final total = (d.data()['total'] as num?)?.toInt() ?? 0;
+                puntos += total ~/ 10;
+              }
+              return Row(
+                children: [
+                  Expanded(
+                    child: _Estadistica(
+                      valor: '${docs.length}',
+                      etiqueta: 'Pedidos',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Estadistica(
+                      valor: '$favoritos',
+                      etiqueta: 'Favoritos',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Estadistica(valor: '$puntos', etiqueta: 'Puntos'),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 20),
           Container(
@@ -74,12 +110,25 @@ class ProfileScreen extends StatelessWidget {
               color: AppColors.superficie,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Column(
+            child: Column(
               children: [
-                _OpcionPerfil(texto: 'Mis pedidos'),
-                _OpcionPerfil(texto: 'Direcciones de envío'),
-                _OpcionPerfil(texto: 'Métodos de pago'),
-                _OpcionPerfil(texto: 'Ayuda y soporte', ultima: true),
+                _OpcionPerfil(
+                  texto: 'Mis pedidos',
+                  onTap: () => _abrir(const MisPedidosScreen()),
+                ),
+                _OpcionPerfil(
+                  texto: 'Direcciones de envío',
+                  onTap: () => _abrir(const DireccionesScreen()),
+                ),
+                _OpcionPerfil(
+                  texto: 'Métodos de pago',
+                  onTap: () => _abrir(const MetodosPagoScreen()),
+                ),
+                _OpcionPerfil(
+                  texto: 'Ayuda y soporte',
+                  ultima: true,
+                  onTap: () => _abrir(const AyudaScreen()),
+                ),
               ],
             ),
           ),
@@ -173,7 +222,12 @@ class _Estadistica extends StatelessWidget {
 class _OpcionPerfil extends StatelessWidget {
   final String texto;
   final bool ultima;
-  const _OpcionPerfil({required this.texto, this.ultima = false});
+  final VoidCallback onTap;
+  const _OpcionPerfil({
+    required this.texto,
+    required this.onTap,
+    this.ultima = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -185,9 +239,7 @@ class _OpcionPerfil extends StatelessWidget {
             dense: true,
             title: Text(texto, style: const TextStyle(fontSize: 13)),
             trailing: const Icon(Icons.chevron_right, size: 20),
-            onTap: () {
-              // TODO: navegar a la pantalla correspondiente
-            },
+            onTap: onTap,
           ),
         ),
         if (!ultima) const Divider(height: 1, color: Colors.black12),
