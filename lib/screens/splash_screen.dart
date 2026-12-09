@@ -1,7 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
+import '../models/sesion.dart';
 import '../widgets/sportzone_logo.dart';
+import 'main_shell.dart';
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,13 +18,43 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+    _decidirDestino();
+  }
+
+  /// Espera 2 segundos (para que se vea el logo) y revisa si Firebase
+  /// recuerda a un usuario: si lo hay entra directo a la app, si no va al
+  /// onboarding.
+  Future<void> _decidirDestino() async {
+    final espera = Future.delayed(const Duration(seconds: 2));
+
+    User? usuario;
+    try {
+      // authStateChanges() emite una vez Firebase termina de restaurar la
+      // sesión guardada (en web esto es asíncrono, por eso no se usa
+      // currentUser directamente).
+      usuario = await FirebaseAuth.instance.authStateChanges().first.timeout(
+        const Duration(seconds: 5),
+        onTimeout: () => null,
       );
-    });
+    } catch (e) {
+      debugPrint('No se pudo revisar la sesión: $e');
+    }
+
+    await espera;
+    if (!mounted) return;
+
+    final Widget destino;
+    if (usuario != null) {
+      Sesion.correo = usuario.email ?? Sesion.correo;
+      destino = const MainShell();
+    } else {
+      destino = const OnboardingScreen();
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => destino),
+    );
   }
 
   @override
@@ -38,7 +71,10 @@ class _SplashScreenState extends State<SplashScreen> {
                 SizedBox(height: 6),
                 Text(
                   'Tu tienda deportiva',
-                  style: TextStyle(fontSize: 11, color: AppColors.textoSecundario),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
               ],
             ),
