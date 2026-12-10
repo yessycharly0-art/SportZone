@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
+import '../widgets/sportzone_logo.dart';
 import 'auth_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -16,14 +17,33 @@ class OnboardingScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: Column(
               children: [
-                // Espacio reservado para la imagen de los artículos deportivos.
-                // TODO: reemplazar por Image.asset('img/onboarding.png')
                 const Expanded(
                   child: Center(
-                    child: Icon(
-                      Icons.sports_basketball,
-                      size: 120,
-                      color: AppColors.textoSecundario,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(20)),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 28,
+                          vertical: 18,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SportZoneLogo(),
+                            SizedBox(height: 6),
+                            Text(
+                              'Tu tienda deportiva',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textoSecundario,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
