@@ -564,4 +564,44 @@ const List<Product> productos = [
     imagenUrl: 'assets/images/productos/Bastones para senderismo.jpeg',
     descripcion: 'Par de bastones con agarre cómodo para brindar apoyo en tus recorridos.',
   ),
+  Product(
+    id: 'p51',
+    nombre: 'Mochila para accesorios de pádel',
+    categoria: 'Padel',
+    precio: 999,
+    icono: Icons.sports_tennis,
+    imagenUrl: 'assets/images/productos/Mochila para accesorios de Padel.jpeg',
+    descripcion:
+        'Mochila con espacio para llevar raqueta y accesorios de pádel.',
+  ),
+  Product(
+    id: 'p52',
+    nombre: 'Tenis para pádel',
+    categoria: 'Padel',
+    precio: 1799,
+    icono: Icons.sports_tennis,
+    imagenUrl: 'assets/images/productos/Tenis para Padel.jpeg',
+    tallas: ['25', '26', '27', '28', '29'],
+    descripcion: 'Tenis con suela de buen agarre para desplazarte con comodidad en la cancha.',
+  ),
+  Product(
+    id: 'p53',
+    nombre: 'Raqueta de pádel',
+    categoria: 'Padel',
+    precio: 2499,
+    icono: Icons.sports_tennis,
+    imagenUrl: 'assets/images/productos/Raqueta de Padel.jpeg',
+    descripcion:
+        'Raqueta ligera con superficie perforada para tus partidos de pádel.',
+  ),
+  Product(
+    id: 'p54',
+    nombre: 'Pelotas de pádel (3 piezas)',
+    categoria: 'Padel',
+    precio: 299,
+    icono: Icons.sports_tennis,
+    imagenUrl: 'assets/images/productos/Pelotas de Padel.jpeg',
+    descripcion:
+        'Bote con tres pelotas presurizadas para entrenar y jugar pádel.',
+  ),
 ];

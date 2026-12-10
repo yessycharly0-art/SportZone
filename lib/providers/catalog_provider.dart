@@ -13,6 +13,7 @@ const _categoriasLocalesComplementarias = {
   'Yoga',
   'Boxeo',
   'Senderismo',
+  'Padel',
 };
 
 /// Catálogo de productos.
@@ -20,8 +21,8 @@ const _categoriasLocalesComplementarias = {
 /// Empieza con la lista local (para que la app nunca se vea vacía) y, en
 /// cuanto Firestore responde, la reemplaza con los productos de la colección
 /// "productos", conservando los productos locales de ciclismo, gimnasio, yoga,
-/// boxeo y senderismo que aún no estén en Firestore. Si Firestore falla o está
-/// vacío, se queda con la lista local.
+/// boxeo, senderismo y pádel que aún no estén en Firestore. Si Firestore falla
+/// o está vacío, se queda con la lista local.
 class CatalogProvider extends ChangeNotifier {
   static const String _coleccion = 'productos';
 
