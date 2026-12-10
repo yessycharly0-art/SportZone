@@ -20,20 +20,34 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final imagen = producto.imagenUrl;
+    final Widget image;
+    if (imagen != null &&
+        (imagen.startsWith('http://') || imagen.startsWith('https://'))) {
+      image = Image.network(
+        imagen,
+        fit: fit,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, _, _) => _iconoFallback(),
+      );
+    } else {
+      image = Image.asset(
+        imagen ?? 'assets/images/productos/${producto.id}.jpg',
+        fit: fit,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, _, _) => _iconoFallback(),
+      );
+    }
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: ColoredBox(
-        color: const Color(0xFFEDEEF2),
-        child: Image.asset(
-          'assets/images/productos/${producto.id}.jpg',
-          fit: fit,
-          width: double.infinity,
-          height: double.infinity,
-          errorBuilder: (_, _, _) => Center(
-            child: Icon(producto.icono, size: iconSize, color: Colors.black54),
-          ),
-        ),
-      ),
+      child: ColoredBox(color: const Color(0xFFEDEEF2), child: image),
     );
   }
+
+  Widget _iconoFallback() => Center(
+    child: Icon(producto.icono, size: iconSize, color: Colors.black54),
+  );
 }

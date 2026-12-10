@@ -11,7 +11,8 @@ import '../models/product.dart' as catalogo;
 ///
 /// Empieza con la lista local (para que la app nunca se vea vacía) y, en
 /// cuanto Firestore responde, la reemplaza con los productos de la colección
-/// "productos". Si Firestore falla o está vacío, se queda con la lista local.
+/// "productos", conservando los productos locales de ciclismo que aún no estén
+/// en Firestore. Si Firestore falla o está vacío, se queda con la lista local.
 class CatalogProvider extends ChangeNotifier {
   static const String _coleccion = 'productos';
 
@@ -43,6 +44,16 @@ class CatalogProvider extends ChangeNotifier {
             }
 
             if (lista.isNotEmpty) {
+              final idsEnFirestore = lista
+                  .map((producto) => producto.id)
+                  .toSet();
+              lista.addAll(
+                catalogo.productos.where(
+                  (producto) =>
+                      producto.categoria == 'Ciclismo' &&
+                      !idsEnFirestore.contains(producto.id),
+                ),
+              );
               lista.sort((a, b) => _orden(a).compareTo(_orden(b)));
               _productos = lista;
             }

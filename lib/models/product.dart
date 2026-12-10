@@ -366,4 +366,46 @@ const List<Product> productos = [
     icono: Icons.sports_tennis,
     descripcion: 'Accesorio suave y absorbente para entrenar y competir con mayor comodidad.',
   ),
+  Product(
+    id: 'p31',
+    nombre: 'Kit básico de ciclismo',
+    categoria: 'Ciclismo',
+    precio: 899,
+    icono: Icons.directions_bike,
+    imagenUrl: 'assets/images/productos/Kit basico de ciclismo.jpeg',
+    descripcion:
+        'Kit de ciclismo con botella, guantes y calcetas para tus recorridos.',
+  ),
+  Product(
+    id: 'p32',
+    nombre: 'Traje de ciclismo',
+    categoria: 'Ciclismo',
+    precio: 1999,
+    icono: Icons.directions_bike,
+    imagenUrl: 'assets/images/productos/Traje de ciclismo.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Conjunto de jersey y short acolchado, ligero y cómodo para rodar.',
+  ),
+  Product(
+    id: 'p33',
+    nombre: 'Casco de ciclismo',
+    categoria: 'Ciclismo',
+    precio: 1299,
+    icono: Icons.directions_bike,
+    imagenUrl: 'assets/images/productos/Casco de ciclismo.jpeg',
+    descripcion:
+        'Casco ventilado para acompañarte en tus recorridos en bicicleta.',
+  ),
+  Product(
+    id: 'p34',
+    nombre: 'Tenis de ciclismo',
+    categoria: 'Ciclismo',
+    precio: 1899,
+    icono: Icons.directions_bike,
+    imagenUrl: 'assets/images/productos/Tenis de ciclismo.jpeg',
+    tallas: ['25', '26', '27', '28', '29'],
+    descripcion:
+        'Tenis de ciclismo con ajuste firme y suela diseñada para pedalear.',
+  ),
 ];
