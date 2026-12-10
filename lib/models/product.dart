@@ -807,4 +807,41 @@ const List<Product> productos = [
     descripcion:
         'Mochila deportiva para llevar tu equipo y accesorios de baseball.',
   ),
+  Product(
+    id: 'p75',
+    nombre: 'Aletas de natación',
+    categoria: 'Natación',
+    precio: 899,
+    icono: Icons.pool,
+    imagenUrl: 'assets/images/productos/Aletas de natación.jpeg',
+    descripcion: 'Aletas para practicar patada y mejorar tu entrenamiento en la piscina.',
+  ),
+  Product(
+    id: 'p76',
+    nombre: 'Goggles de natación',
+    categoria: 'Natación',
+    precio: 399,
+    icono: Icons.pool,
+    imagenUrl: 'assets/images/productos/Gogless.jpeg',
+    descripcion: 'Goggles ajustables para mantener la visión clara durante tus sesiones.',
+  ),
+  Product(
+    id: 'p77',
+    nombre: 'Gorra de natación',
+    categoria: 'Natación',
+    precio: 199,
+    icono: Icons.pool,
+    imagenUrl: 'assets/images/productos/Gorra de natación.jpeg',
+    descripcion: 'Gorra elástica y cómoda para usar durante el entrenamiento en piscina.',
+  ),
+  Product(
+    id: 'p78',
+    nombre: 'Tabla de natación',
+    categoria: 'Natación',
+    precio: 499,
+    icono: Icons.pool,
+    imagenUrl: 'assets/images/productos/Tabla para nadar.jpeg',
+    descripcion:
+        'Tabla de flotación para practicar patadas y ejercicios de técnica.',
+  ),
 ];
