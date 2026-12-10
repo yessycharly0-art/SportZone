@@ -724,4 +724,56 @@ const List<Product> productos = [
     descripcion:
         'Toalla absorbente y compacta para llevar a tus entrenamientos.',
   ),
+  Product(
+    id: 'p67',
+    nombre: 'Casco de automovilismo',
+    categoria: 'Deporte Motor',
+    precio: 2999,
+    icono: Icons.sports_motorsports,
+    imagenUrl: 'assets/images/productos/Casco.jpeg',
+    descripcion:
+        'Casco integral para tus sesiones de práctica de automovilismo.',
+  ),
+  Product(
+    id: 'p68',
+    nombre: 'Gorra de escudería',
+    categoria: 'Deporte Motor',
+    precio: 699,
+    icono: Icons.sports_motorsports,
+    imagenUrl: 'assets/images/productos/Gorra de escuderia.jpeg',
+    descripcion:
+        'Gorra deportiva con diseño de escudería para completar tu equipo.',
+  ),
+  Product(
+    id: 'p69',
+    nombre: 'Guantes para automovilismo',
+    categoria: 'Deporte Motor',
+    precio: 1199,
+    icono: Icons.sports_motorsports,
+    imagenUrl: 'assets/images/productos/Guantes.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Guantes con agarre y ajuste cómodo para tus sesiones de conducción.',
+  ),
+  Product(
+    id: 'p70',
+    nombre: 'Traje de automovilismo',
+    categoria: 'Deporte Motor',
+    precio: 4999,
+    icono: Icons.sports_motorsports,
+    imagenUrl: 'assets/images/productos/Nomex.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Traje de competencia de una pieza para practicar automovilismo.',
+  ),
+  Product(
+    id: 'p71',
+    nombre: 'Tenis para deporte motor',
+    categoria: 'Deporte Motor',
+    precio: 1899,
+    icono: Icons.sports_motorsports,
+    imagenUrl: 'assets/images/productos/Tenis para deporte Motor.jpeg',
+    tallas: ['25', '26', '27', '28', '29'],
+    descripcion: 'Calzado ligero con ajuste firme para tus actividades de automovilismo.',
+  ),
 ];
