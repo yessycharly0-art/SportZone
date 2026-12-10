@@ -604,4 +604,48 @@ const List<Product> productos = [
     descripcion:
         'Bote con tres pelotas presurizadas para entrenar y jugar pádel.',
   ),
+  Product(
+    id: 'p55',
+    nombre: 'Jersey del equipo más grande de México',
+    categoria: "Jersey's",
+    precio: 1399,
+    icono: Icons.checkroom,
+    imagenUrl:
+        'assets/images/productos/Jersey del equipo más grande de México.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Jersey deportivo ligero para entrenar y apoyar a tu equipo favorito.',
+  ),
+  Product(
+    id: 'p56',
+    nombre: 'Jersey de compresión',
+    categoria: "Jersey's",
+    precio: 899,
+    icono: Icons.checkroom,
+    imagenUrl: 'assets/images/productos/Jersey de compresión.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Jersey de ajuste ceñido para acompañarte durante tus entrenamientos.',
+  ),
+  Product(
+    id: 'p57',
+    nombre: 'Jersey de basketball',
+    categoria: "Jersey's",
+    precio: 999,
+    icono: Icons.checkroom,
+    imagenUrl: 'assets/images/productos/Jersey de Basketball.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion: 'Jersey sin mangas, ligero y cómodo para jugar basketball.',
+  ),
+  Product(
+    id: 'p58',
+    nombre: 'Jersey básico',
+    categoria: "Jersey's",
+    precio: 699,
+    icono: Icons.checkroom,
+    imagenUrl: 'assets/images/productos/Jersey Basica.jpeg',
+    tallas: ['S', 'M', 'L', 'XL'],
+    descripcion:
+        'Jersey deportivo básico y transpirable para tus actividades físicas.',
+  ),
 ];
