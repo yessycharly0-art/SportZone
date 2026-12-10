@@ -778,4 +778,33 @@ const List<Product> productos = [
     tallas: ['25', '26', '27', '28', '29'],
     descripcion: 'Calzado ligero con ajuste firme para tus actividades de automovilismo.',
   ),
+  Product(
+    id: 'p72',
+    nombre: 'Pelota de baseball',
+    categoria: 'Baseball',
+    precio: 249,
+    icono: Icons.sports_baseball,
+    imagenUrl: 'assets/images/productos/Pelota de baseball.jpeg',
+    descripcion: 'Pelota resistente para prácticas y partidos de baseball.',
+  ),
+  Product(
+    id: 'p73',
+    nombre: 'Guante de baseball',
+    categoria: 'Baseball',
+    precio: 1299,
+    icono: Icons.sports_baseball,
+    imagenUrl: 'assets/images/productos/Guante de baseball.jpeg',
+    descripcion:
+        'Guante acolchado para ayudarte a atrapar la pelota en el campo.',
+  ),
+  Product(
+    id: 'p74',
+    nombre: 'Mochila de baseball',
+    categoria: 'Baseball',
+    precio: 899,
+    icono: Icons.sports_baseball,
+    imagenUrl: 'assets/images/productos/Mochila de Baseball.jpeg',
+    descripcion:
+        'Mochila deportiva para llevar tu equipo y accesorios de baseball.',
+  ),
 ];
