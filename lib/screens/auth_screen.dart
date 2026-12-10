@@ -106,12 +106,6 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  void _proximamente(String metodo) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Inicio con $metodo disponible próximamente')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final registro = widget.esRegistro;
@@ -202,19 +196,6 @@ class _AuthScreenState extends State<AuthScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 40),
-              _BotonSocial(
-                texto: 'Inicia con Google',
-                icono: Icons.g_mobiledata,
-                onPressed: () => _proximamente('Google'),
-              ),
-              const SizedBox(height: 12),
-              _BotonSocial(
-                texto: 'Inicia con Apple',
-                icono: Icons.apple,
-                onPressed: () => _proximamente('Apple'),
-              ),
-              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -227,30 +208,3 @@ const TextStyle _estiloEtiqueta = TextStyle(
   fontSize: 13,
   fontWeight: FontWeight.bold,
 );
-
-class _BotonSocial extends StatelessWidget {
-  final String texto;
-  final IconData icono;
-  final VoidCallback onPressed;
-  const _BotonSocial({
-    required this.texto,
-    required this.icono,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icono, size: 22),
-      label: Text(texto),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
-        minimumSize: const Size.fromHeight(40),
-        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-        side: const BorderSide(color: AppColors.naranja),
-      ),
-    );
-  }
-}
