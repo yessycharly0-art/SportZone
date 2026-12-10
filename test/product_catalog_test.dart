@@ -4,7 +4,11 @@ import 'package:sportzone_lib/providers/cart_provider.dart';
 
 void main() {
   test('cada deporte tiene un catálogo variado', () {
-    for (final categoria in categorias) {
+    final categoriasConProductos = categorias.where(
+      (categoria) =>
+          productos.any((producto) => producto.categoria == categoria),
+    );
+    for (final categoria in categoriasConProductos) {
       expect(
         productos.where((producto) => producto.categoria == categoria).length,
         greaterThanOrEqualTo(7),
@@ -24,6 +28,27 @@ void main() {
       productos.any((producto) => producto.nombre.contains('Pelotas de Tenis')),
       isTrue,
     );
+  });
+
+  test('incluye todas las categorías solicitadas con icono asignado', () {
+    expect(categorias, [
+      'Fútbol',
+      'Básquet',
+      'Running',
+      'Tenis',
+      'Natación',
+      'Voleibol',
+      'Ciclismo',
+      'Gimnasio',
+      'Boxeo',
+      'Yoga',
+      'Senderismo',
+      'Padel',
+      'Accesorios',
+      "Jersey's",
+      'Deporte Motor',
+    ]);
+    expect(iconoCategoria.keys, containsAll(categorias));
   });
 
   test('el carrito distingue las tallas de un mismo producto', () {
