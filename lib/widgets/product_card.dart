@@ -6,6 +6,7 @@ import '../core/formato.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
 import '../screens/product_detail_screen.dart';
+import 'product_image.dart';
 
 class ProductCard extends StatelessWidget {
   final Product producto;
@@ -30,23 +31,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.superficieClara,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: producto.imagenUrl == null || producto.imagenUrl!.isEmpty
-                    ? Icon(producto.icono, size: 48, color: Colors.white)
-                    : Image.network(
-                        producto.imagenUrl!,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) =>
-                            Icon(producto.icono, size: 48, color: Colors.white),
-                      ),
-              ),
-            ),
+            Expanded(child: ProductImage(producto: producto)),
             const SizedBox(height: 8),
             Text(
               producto.nombre,
