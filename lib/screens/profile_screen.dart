@@ -7,6 +7,8 @@ import '../models/sesion.dart';
 import '../providers/cart_provider.dart';
 import '../services/auth_service.dart';
 import '../services/pedidos_service.dart';
+import '../services/usuario_service.dart';
+import 'admin_screen.dart';
 import 'ayuda_screen.dart';
 import 'direcciones_screen.dart';
 import 'metodos_pago_screen.dart';
@@ -24,6 +26,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // Se crea una sola vez para no volver a suscribirse en cada rebuild.
   late final Stream<QuerySnapshot<Map<String, dynamic>>> _pedidos =
       PedidosService.misPedidos();
+  late final Stream<Map<String, dynamic>> _perfil = UsuarioService.perfil();
 
   void _abrir(Widget pantalla) {
     Navigator.push(context, MaterialPageRoute(builder: (_) => pantalla));
@@ -131,6 +134,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ],
             ),
+          ),
+          StreamBuilder<Map<String, dynamic>>(
+            stream: _perfil,
+            builder: (context, snap) {
+              if (snap.data?['rol'] != 'admin') return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.superficie,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: ListTile(
+                    dense: true,
+                    leading: const Icon(
+                      Icons.admin_panel_settings_outlined,
+                      color: AppColors.naranja,
+                    ),
+                    title: const Text(
+                      'Panel de administrador',
+                      style: TextStyle(fontSize: 13),
+                    ),
+                    trailing: const Icon(Icons.chevron_right, size: 20),
+                    onTap: () => _abrir(const AdminScreen()),
+                  ),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 20),
           OutlinedButton(
