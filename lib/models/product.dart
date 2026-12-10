@@ -448,4 +448,43 @@ const List<Product> productos = [
     descripcion:
         'Mancuerna de 12.5 kg con agarre texturizado para entrenar fuerza.',
   ),
+  Product(
+    id: 'p39',
+    nombre: 'Tapete de yoga',
+    categoria: 'Yoga',
+    precio: 799,
+    icono: Icons.self_improvement,
+    imagenUrl: 'assets/images/productos/Tapete de Yoga.jpeg',
+    descripcion:
+        'Tapete acolchado y antideslizante para practicar yoga con comodidad.',
+  ),
+  Product(
+    id: 'p40',
+    nombre: 'Pelota de yoga',
+    categoria: 'Yoga',
+    precio: 499,
+    icono: Icons.self_improvement,
+    imagenUrl: 'assets/images/productos/pelota de Yoga.jpeg',
+    descripcion:
+        'Pelota de estabilidad para ejercicios de equilibrio y flexibilidad.',
+  ),
+  Product(
+    id: 'p41',
+    nombre: 'Aro de ejercicios de yoga',
+    categoria: 'Yoga',
+    precio: 599,
+    icono: Icons.self_improvement,
+    imagenUrl: 'assets/images/productos/Aro de ejercicios de yoga.jpeg',
+    descripcion:
+        'Aro de yoga resistente para estiramientos y ejercicios de movilidad.',
+  ),
+  Product(
+    id: 'p42',
+    nombre: 'Bloque de yoga',
+    categoria: 'Yoga',
+    precio: 349,
+    icono: Icons.self_improvement,
+    imagenUrl: 'assets/images/productos/Banquito de Yoga.jpeg',
+    descripcion: 'Bloque de apoyo para mejorar la estabilidad y la postura durante la práctica.',
+  ),
 ];
