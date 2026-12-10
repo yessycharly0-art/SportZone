@@ -76,6 +76,7 @@ class Product {
 const List<String> categorias = [
   'Fútbol',
   'Básquet',
+  'Baseball',
   'Running',
   'Tenis',
   'Natación',
@@ -94,6 +95,7 @@ const List<String> categorias = [
 const Map<String, IconData> iconoCategoria = {
   'Fútbol': Icons.sports_soccer,
   'Básquet': Icons.sports_basketball,
+  'Baseball': Icons.sports_baseball,
   'Running': Icons.directions_run,
   'Tenis': Icons.sports_tennis,
   'Natación': Icons.pool,
