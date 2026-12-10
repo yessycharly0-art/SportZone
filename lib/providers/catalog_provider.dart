@@ -7,11 +7,29 @@ import 'package:flutter/foundation.dart';
 // "productos" y así no choca con la lista local del mismo nombre.
 import '../models/product.dart' as catalogo;
 
+const _categoriasLocalesComplementarias = {
+  'Ciclismo',
+  'Gimnasio',
+  'Yoga',
+  'Boxeo',
+  'Senderismo',
+  'Padel',
+  "Jersey's",
+  'Accesorios',
+  'Deporte Motor',
+  'Baseball',
+  'Natación',
+  'Voleibol',
+};
+
 /// Catálogo de productos.
 ///
 /// Empieza con la lista local (para que la app nunca se vea vacía) y, en
 /// cuanto Firestore responde, la reemplaza con los productos de la colección
-/// "productos". Si Firestore falla o está vacío, se queda con la lista local.
+/// "productos", conservando los productos locales de ciclismo, gimnasio, yoga,
+/// boxeo, senderismo, pádel, jerseys, accesorios, deporte motor, baseball,
+/// natación y voleibol que aún no estén en Firestore. Si Firestore falla o está
+/// vacío, se queda con la lista local.
 class CatalogProvider extends ChangeNotifier {
   static const String _coleccion = 'productos';
 
@@ -43,6 +61,18 @@ class CatalogProvider extends ChangeNotifier {
             }
 
             if (lista.isNotEmpty) {
+              final idsEnFirestore = lista
+                  .map((producto) => producto.id)
+                  .toSet();
+              lista.addAll(
+                catalogo.productos.where(
+                  (producto) =>
+                      _categoriasLocalesComplementarias.contains(
+                        producto.categoria,
+                      ) &&
+                      !idsEnFirestore.contains(producto.id),
+                ),
+              );
               lista.sort((a, b) => _orden(a).compareTo(_orden(b)));
               _productos = lista;
             }
