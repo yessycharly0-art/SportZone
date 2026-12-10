@@ -108,11 +108,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           const SizedBox(height: 20),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.superficie,
-              borderRadius: BorderRadius.circular(14),
-            ),
+          Material(
+            color: AppColors.superficie,
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 _OpcionPerfil(
