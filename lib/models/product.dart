@@ -844,4 +844,42 @@ const List<Product> productos = [
     descripcion:
         'Tabla de flotación para practicar patadas y ejercicios de técnica.',
   ),
+  Product(
+    id: 'p79',
+    nombre: 'Balón de voleibol',
+    categoria: 'Voleibol',
+    precio: 699,
+    icono: Icons.sports_volleyball,
+    imagenUrl: 'assets/images/productos/Balón de voleyball.jpeg',
+    descripcion: 'Balón resistente para entrenamientos y partidos de voleibol.',
+  ),
+  Product(
+    id: 'p80',
+    nombre: 'Coderas de voleibol',
+    categoria: 'Voleibol',
+    precio: 399,
+    icono: Icons.sports_volleyball,
+    imagenUrl: 'assets/images/productos/Coderas de voleyball.jpeg',
+    descripcion:
+        'Coderas acolchadas para brindar comodidad y protección al jugar.',
+  ),
+  Product(
+    id: 'p81',
+    nombre: 'Red de voleibol',
+    categoria: 'Voleibol',
+    precio: 2499,
+    icono: Icons.sports_volleyball,
+    imagenUrl: 'assets/images/productos/Red de voleyball.jpeg',
+    descripcion:
+        'Red deportiva para organizar partidos y entrenamientos de voleibol.',
+  ),
+  Product(
+    id: 'p82',
+    nombre: 'Rodilleras de voleibol',
+    categoria: 'Voleibol',
+    precio: 499,
+    icono: Icons.sports_volleyball,
+    imagenUrl: 'assets/images/productos/Rodilleras para voleyball.jpeg',
+    descripcion: 'Rodilleras acolchadas para mayor comodidad durante el juego.',
+  ),
 ];
