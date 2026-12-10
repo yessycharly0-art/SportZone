@@ -125,18 +125,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 18, 16, 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Destacados',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-                ),
-                Text(
-                  'Ver todo',
-                  style: TextStyle(fontSize: 11, color: AppColors.naranja),
-                ),
-              ],
+            child: Text(
+              'Destacados',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
           ),
           Expanded(
