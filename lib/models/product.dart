@@ -408,4 +408,44 @@ const List<Product> productos = [
     descripcion:
         'Tenis de ciclismo con ajuste firme y suela diseñada para pedalear.',
   ),
+  Product(
+    id: 'p35',
+    nombre: 'Shaker deportivo',
+    categoria: 'Gimnasio',
+    precio: 299,
+    icono: Icons.fitness_center,
+    imagenUrl: 'assets/images/productos/Shaker.jpeg',
+    descripcion: 'Shaker reutilizable para mezclar y llevar tus bebidas al entrenamiento.',
+  ),
+  Product(
+    id: 'p36',
+    nombre: 'Tenis deportivos',
+    categoria: 'Gimnasio',
+    precio: 1299,
+    icono: Icons.fitness_center,
+    imagenUrl: 'assets/images/productos/Tenis deportivos.jpeg',
+    tallas: ['25', '26', '27', '28', '29'],
+    descripcion:
+        'Tenis cómodos y ligeros para tus rutinas de gimnasio y entrenamiento.',
+  ),
+  Product(
+    id: 'p37',
+    nombre: 'Cinturón de levantamiento',
+    categoria: 'Gimnasio',
+    precio: 899,
+    icono: Icons.fitness_center,
+    imagenUrl: 'assets/images/productos/Cinturón.jpeg',
+    descripcion:
+        'Cinturón de soporte para acompañarte en ejercicios de fuerza.',
+  ),
+  Product(
+    id: 'p38',
+    nombre: 'Mancuerna de 12.5 kg',
+    categoria: 'Gimnasio',
+    precio: 1299,
+    icono: Icons.fitness_center,
+    imagenUrl: 'assets/images/productos/Mancuernas de diferntes pesos.jpeg',
+    descripcion:
+        'Mancuerna de 12.5 kg con agarre texturizado para entrenar fuerza.',
+  ),
 ];
