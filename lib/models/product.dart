@@ -487,4 +487,43 @@ const List<Product> productos = [
     imagenUrl: 'assets/images/productos/Banquito de Yoga.jpeg',
     descripcion: 'Bloque de apoyo para mejorar la estabilidad y la postura durante la práctica.',
   ),
+  Product(
+    id: 'p43',
+    nombre: 'Guantes de boxeo',
+    categoria: 'Boxeo',
+    precio: 899,
+    icono: Icons.sports_mma,
+    imagenUrl: 'assets/images/productos/Guantes de Box.jpeg',
+    descripcion:
+        'Guantes acolchados para proteger las manos durante el entrenamiento.',
+  ),
+  Product(
+    id: 'p44',
+    nombre: 'Tenis de boxeo',
+    categoria: 'Boxeo',
+    precio: 1799,
+    icono: Icons.sports_mma,
+    imagenUrl: 'assets/images/productos/Tenis de Box.jpeg',
+    tallas: ['25', '26', '27', '28', '29'],
+    descripcion: 'Tenis ligeros de caña alta para brindar soporte durante tus movimientos.',
+  ),
+  Product(
+    id: 'p45',
+    nombre: 'Costal de boxeo',
+    categoria: 'Boxeo',
+    precio: 2499,
+    icono: Icons.sports_mma,
+    imagenUrl: 'assets/images/productos/Costal de Box.jpeg',
+    descripcion: 'Costal resistente para practicar golpes y entrenar en casa o gimnasio.',
+  ),
+  Product(
+    id: 'p46',
+    nombre: 'Careta de boxeo',
+    categoria: 'Boxeo',
+    precio: 1199,
+    icono: Icons.sports_mma,
+    imagenUrl: 'assets/images/productos/Careta de Box.jpeg',
+    descripcion:
+        'Careta acolchada para protección durante las sesiones de boxeo.',
+  ),
 ];
